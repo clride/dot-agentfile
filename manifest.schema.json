@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": ".agentfile 0.1 manifest",
+  "type": "object",
+  "required": ["specVersion", "name", "version"],
+  "properties": {
+    "specVersion": { "const": "0.1" },
+    "name": { "$ref": "#/$defs/nonblank" },
+    "version": { "$ref": "#/$defs/nonblank" },
+    "description": {
+      "$ref": "#/$defs/nonblank",
+      "not": { "pattern": "[\r\n\u2028\u2029]" }
+    },
+    "requires": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/nonblank" },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonblank": { "type": "string", "pattern": "\\S" }
+  }
+}
