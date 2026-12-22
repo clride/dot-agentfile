@@ -1,16 +1,16 @@
 # .agentfile format
 
-An `.agentfile` is a ZIP archive containing one editable agent definition. An author can send the archive to another person, who can inspect it, use the skills their host supports, edit one instruction, and send the agent back without losing the rest of the package.
+A `.agentfile` (or `.agentfile.zip`  is a ZIP archive containing one editable agent definition. An author can send the archive to another person, who can inspect it, use the skills their host supports, edit one instruction, and send the agent back without losing the rest of the package.
 
 ### Pack your current agent
 
 Copy and send this prompt to an agent to pack itself into an `.agentfile`:
 
 ```text
-Pack yourself into an .agentfile following the specification at https://github.com/clride/.agentfile (use AGENTS.md and src/pack.py from that repository if available). Put your core instructions in soul.md, your metadata in manifest.json, any reusable workflows in skills/, an optional LICENSE (MIT by default if I plan to share it), and an optional avatar.png or avatar.svg if I want a profile picture. Before packing, ask me if you do not know whether to include conversation memory, warn me that the .agentfile may contain personal data, and never include credentials or secrets.
+Pack yourself into an .agentfile following the specification at https://github.com/clride/.agentfile
 ```
 
-The smallest agent has two files at the archive root.
+Here's an example of an agentfile:
 
 ```text
 editor.agentfile
@@ -58,7 +58,7 @@ A package SHOULD include a root `LICENSE` file containing nonblank license text,
 
 | Field | Required | Meaning |
 |---|---|---|
-| `specVersion` | Yes | Exact string `"0.1"` for this draft. Selects the format reader. |
+| `specVersion` | Yes | Exact string `"0.1"` for this first version. Selects the format reader. |
 | `name` | Yes | Nonblank display name. Different agents may share a name. |
 | `version` | Yes | Nonblank author-assigned release string. Hosts MUST treat it as opaque. |
 | `description` | No | Nonblank one-line summary for preview and discovery. |
