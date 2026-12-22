@@ -12,7 +12,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 AVATARS = {"avatar.png", "avatar.svg"}
 RESERVED_ROOT_FILES = {"manifest.json", "soul.md", "LICENSE"}
-RESERVED_ROOT = {name.lower(): name for name in RESERVED_ROOT_FILES | {"skills"} | AVATARS}
+RESERVED_ROOT_DIRS = {"skills", "conversations", "memory"}
+RESERVED_ROOT = {name.lower(): name for name in RESERVED_ROOT_FILES | RESERVED_ROOT_DIRS | AVATARS}
 SKILL_NAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9]|-(?!-)){0,62}[a-z0-9]$|^[a-z0-9]$")
 LINE_BREAK_RE = re.compile(r"[\r\n\u2028\u2029]")
 
@@ -224,9 +225,9 @@ def check_root_and_skills(root):
             canonical = RESERVED_ROOT[lower]
             if entry.name != canonical:
                 raise ValueError(f"Reserved root name must use exact spelling: {canonical}")
-            if canonical == "skills":
+            if canonical in RESERVED_ROOT_DIRS:
                 if not entry.is_dir():
-                    raise ValueError("skills must be a directory")
+                    raise ValueError(f"{canonical} must be a directory")
             elif canonical in AVATARS:
                 if not entry.is_file():
                     raise ValueError(f"{canonical} must be a regular file")

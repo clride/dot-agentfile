@@ -38,7 +38,7 @@ Writers MUST produce a single-volume, unencrypted ZIP with the extension `.agent
 
 - Paths MUST be relative and use `/` as the separator. Each component MUST contain only ASCII letters, digits, periods, underscores, and hyphens. Empty components, `.`, `..`, and components ending in a period are invalid. The single trailing slash on a directory entry is a delimiter.
 - For cross-platform extraction, a component’s part before its first period MUST NOT equal `CON`, `PRN`, `AUX`, `NUL`, `COM1` through `COM9`, or `LPT1` through `LPT9`, ignoring case.
-- Readers MUST reject duplicate entries, file/directory conflicts, and paths that differ only by ASCII case, including conflicting spellings of parent directories. The canonical root names `LICENSE`, `manifest.json`, `soul.md`, and `skills` are reserved in every case variant. If present, `LICENSE` MUST be a regular file and `skills` MUST be a directory.
+- Readers MUST reject duplicate entries, file/directory conflicts, and paths that differ only by ASCII case, including conflicting spellings of parent directories. The canonical root names `LICENSE`, `manifest.json`, `soul.md`, `skills`, `conversations`, and `memory` are reserved in every case variant. If present, `LICENSE` MUST be a regular file and `skills`, `conversations`, and `memory` MUST be directories.
 - Regular files and directories are the only permitted entry types. Explicit directory entries are optional. Readers MUST reject links and special files, verify entry integrity before accepting an import, and ensure extraction stays inside a fresh or isolated package root.
 - All regular files except the root `avatar.png` MUST contain UTF-8 text without NUL characters. Code MUST be supplied as source. Compiled executables, bytecode, native libraries, nested archives, other binary assets, and text encodings of binary payloads are prohibited. The language and filename extension of source files are unrestricted within the path rules. UTF-8 validation establishes the encoding only. A writer remains responsible for what it bundles.
 
@@ -51,6 +51,12 @@ Hosts MUST display SVG only in an isolated image renderer with scripts, interact
 ### Optional package license
 
 A package SHOULD include a root `LICENSE` file containing nonblank license text, especially before sharing. When adding a license without an explicit choice, authors SHOULD use the MIT License and fill in the copyright year and holder. Authors MAY select another license. If `LICENSE` is present, it MUST be a nonblank regular file using the exact uppercase spelling. Re-exporters MUST preserve existing licenses and bundled third-party notices when unedited.
+
+### Optional conversations and memory
+
+A package MAY include `conversations/` and `memory/` directories at the archive root for bundled conversation history and persistent memory. Both names are reserved case-insensitively and MUST be directories using the exact lowercase spelling if present. Their files MUST follow the archive’s path and UTF-8 text rules (for example, Markdown or JSON files).
+
+Because conversations and memory often contain personal data, writers MUST exclude them from default exports unless explicitly included by the user and MUST never include credentials or secrets. Readers and re-exporters MUST preserve unedited files in `conversations/` and `memory/` just like other package files.
 
 ## 3. Manifest
 
@@ -123,7 +129,7 @@ A host MUST identify a missing or unrecognized declared runtime and mark that sk
 1. **Validate and preview.** Before activation, a reader MUST make the name, release, soul, skill list, runtime declarations, and unmet requirements available for inspection. Opening, importing, or previewing MUST NOT execute bundled code, install dependencies, fetch remote content, or grant permissions. Readers MAY impose documented resource limits and MUST report when a limit prevents import.
 2. **Create an independent copy.** Import MUST leave the source archive intact. A matching name or filename MUST NOT silently overwrite an existing agent. A host MAY activate the copy once the user selects it and the package-wide requirements are met.
 3. **Preserve edits precisely.** An import/export implementation MUST preserve the path and decompressed bytes of every unedited regular file, including unfamiliar source files and extension files. This includes `manifest.json` when it is untouched. Editing a known manifest field MUST preserve all other JSON values recursively, including number values and array order. Editing known skill metadata MUST likewise preserve unedited metadata values and the body. An implementation unable to preserve a value MUST decline the edit, explain which value it cannot preserve, and leave the imported copy intact.
-4. **Write a portable archive.** Explicitly deleted files stay deleted. ZIP ordering, compression, timestamps, permissions, and empty directory entries MAY change provided the resulting package is still valid. Writers MUST assemble exports from package content. Host-held credentials, conversation history, memory, permission grants, and runtime caches MUST be excluded from default exports. When an agent exports itself, it SHOULD ask the user if it is unsure whether to include conversation memory and warn that the resulting `.agentfile` may contain personal data.
+4. **Write a portable archive.** Explicitly deleted files stay deleted. ZIP ordering, compression, timestamps, permissions, and empty directory entries MAY change provided the resulting package is still valid. Writers MUST assemble exports from package content. Host-held credentials, conversation history, memory, permission grants, and runtime caches MUST be excluded from default exports. When an agent exports itself, it SHOULD ask the user if it is unsure whether to include conversation history or memory (under `conversations/` and `memory/`) and warn that the resulting `.agentfile` may contain personal data.
 
 ## 6. Conformance cases
 
@@ -135,6 +141,7 @@ Each row starts with a fresh copy of the corresponding example. “Reject” mea
 | Add either avatar and edit only the soul. | Preserve the original image bytes on export. |
 | Include both avatars or rename a text file to `avatar.png`. | Reject each archive. |
 | Include a blank `LICENSE` or lowercase `license`. | Reject each archive. |
+| Include a regular file named `conversations` or `memory`, or uppercase `Memory/`. | Reject each archive. |
 | Import the word-count example on a host without Python. | Preview succeeds. The host can activate the agent and identifies `count-words` as unavailable. |
 | Add a valid, unfamiliar `.lua` source file and a nested unknown JSON field. Edit only `soul.md` and re-export. | The Lua file, manifest, and all other untouched files match the original bytes at their original paths. |
 | Edit `name` in a manifest containing `"org.example.settings": {"levels": [3, 1]}`. | The extension object and its array order survive. |
