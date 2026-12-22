@@ -1,13 +1,13 @@
 # .agentfile format
 
-A `.agentfile` (or `.agentfile.zip`  is a ZIP archive containing one editable agent definition. An author can send the archive to another person, who can inspect it, use the skills their host supports, edit one instruction, and send the agent back without losing the rest of the package.
+A `.agentfile` (or `.agentfile.zip`) is a ZIP archive containing one editable agent definition. An author can send the archive to another person, who can inspect it, use the skills their host supports, edit one instruction, and send the agent back without losing the rest of the package.
 
 ### Pack your current agent
 
 Copy and send this prompt to an agent to pack itself into an `.agentfile`:
 
 ```text
-Pack yourself into an .agentfile following the specification at https://github.com/clride/.agentfile
+Pack yourself into an agentfile following the specification at https://github.com/clride/.agentfile
 ```
 
 Here's an example of an agentfile:
